@@ -74,6 +74,5 @@ int main() {
         if (chk != 1 || tmp_usr_min <= 0)
             printf("Entrada invalida! Informe um numero positivo.\n");
      } while (chk != 1 || tmp_usr_min <= 0);
-
      return 0;
     }

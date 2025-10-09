@@ -1,41 +1,79 @@
 #include <stdio.h>
+#include <stdlib.h>
 
 int main() {
-    double distancia, velocidade_media, autonomia_base, preco_combustivel;
-    double combustivel_tanque, capacidade_tanque, litros_abastecidos;
-    double ajuste, autonomia_real, tempo, litros_necessarios, custo;
+    // ============================================
+    // VARIÁVEIS
+    // ============================================
+    float dslc = 0;          // deslocamento (km)
+    float tmp_usr_min = 0;   // tempo em minutos (entrada)
+    float tmp_usr_hr = 0;    // tempo convertido para horas
+    int tmp_hr = 0;          // parte inteira das horas
+    int tmp_min_rest = 0;    // minutos restantes
 
-    printf("Distancia (km): ");
-    scanf("%f", &distancia);
+    float vld_md = 0;        // velocidade média (km/h)
+    float atm_gsl = 12.25;   // autonomia gasolina (km/L)
+    float atm_etn = 8.75;    // autonomia etanol (km/L)
+    float vlr_gsl = 0;       // valor litro gasolina
+    float vlr_etn = 0;       // valor litro etanol
+    float cap_tnk = 48.0;    // capacidade tanque (L)
+    float qnt_ltr = 0;       // quantidade abastecida (L)
+    float cns_gsl = 0;       // consumo gasolina (L)
+    float cns_etn = 0;       // consumo etanol (L)
+    float cst_gsl = 0;       // custo total gasolina (R$)
+    float cst_etn = 0;       // custo total etanol (R$)
+    float dif = 0;           // diferença de velocidade p/ ajuste da autonomia
+    int chk = 0;             // verificação de entrada
 
-    printf("Velocidade media (km/h): ");
-    scanf("%f", &velocidade_media);
+    // =====================
+    // ENTRADA DE DADOS
+    // =====================
+    printf("===== COMPUTADOR DE BORDO - FIAT UNO WAY 1.0 2016 FLEX =====\n\n");
 
-    printf("Autonomia base (km/l): ");
-    scanf("%f", &autonomia_base);
+    // Valor litro gasolina
+    do {
+        printf("Digite o valor do litro da gasolina no seu posto de combustivel (R$): ");
+        chk = scanf("%f", &vlr_gsl);
+        while (getchar() != '\n');
+        if (chk != 1 || vlr_gsl <= 0)
+            printf("Entrada invalida! Informe um numero positivo.\n");
+    } while (chk != 1 || vlr_gsl <= 0);
 
-    printf("Preco do combustivel (R$/l): ");
-    scanf("%f", &preco_combustivel);
+    // Valor litro etanol
+    do {
+        printf("Digite o valor do litro do etanol no seu posto de combustivel (R$): ");
+        chk = scanf("%f", &vlr_etn);
+        while (getchar() != '\n');
+        if (chk != 1 || vlr_etn <= 0)
+            printf("Entrada invalida! Informe um numero positivo.\n");
+    } while (chk != 1 || vlr_etn <= 0);
 
-    printf("Combustivel no tanque (l): ");
-    scanf("%f", &combustivel_tanque);
+    // Quantidade abastecida
+    do {
+        printf("Digite a quantidade de litros abastecidos (L): ");
+        chk = scanf("%f", &qnt_ltr);
+        while (getchar() != '\n');
+        if (chk != 1 || qnt_ltr <= 0 || qnt_ltr > cap_tnk)
+            printf("Entrada invalida! Informe valor positivo e menor que %.2f.\n", cap_tnk);
+    } while (chk != 1 || qnt_ltr <= 0 || qnt_ltr > cap_tnk);
 
-    printf("Capacidade do tanque (l): ");
-    scanf("%f", &capacidade_tanque);
+    // Distância
+    do {
+        printf("Digite o deslocamento total (km): ");
+        chk = scanf("%f", &dslc);
+        while (getchar() != '\n');
+        if (chk != 1 || dslc <= 0)
+            printf("Entrada invalida! Informe um numero positivo.\n");
+    } while (chk != 1 || dslc <= 0);
 
-    printf("Litros abastecidos: ");
-    scanf("%f", &litros_abastecidos);
+    // Tempo estimado em minutos
+    do {
+        printf("Digite o tempo estimado de viagem (em minutos): ");
+        chk = scanf("%f", &tmp_usr_min);
+        while (getchar() != '\n');
+        if (chk != 1 || tmp_usr_min <= 0)
+            printf("Entrada invalida! Informe um numero positivo.\n");
+     } while (chk != 1 || tmp_usr_min <= 0);
 
-    ajuste = ((velocidade_media - 80) / 5) * 0.5;
-    autonomia_real = autonomia_base - ajuste;
-
-    tempo = distancia / velocidade_media;
-    litros_necessarios = distancia / autonomia_real;
-    custo = litros_necessarios * preco_combustivel;
-
-    printf("\nTempo de viagem: %.2f horas\n", tempo);
-    printf("Litros necessarios: %.2f L\n", litros_necessarios);
-    printf("Custo da viagem: R$ %.2f\n", custo);
-
-    return 0;
-}
+     return 0;
+    }

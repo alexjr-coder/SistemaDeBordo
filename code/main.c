@@ -123,6 +123,24 @@ int main()
     // =================
     // SAÍDA DE DADOS
     // =================
+    printf("\n===== RELATORIO FINAL =====\n");
+    printf("Distancia total: %.2f km\n", dslc);
+    printf("Tempo estimado: %.0f minutos (%.2f h) → %dh %dmin\n", tmp_usr_min, tmp_usr_hr, tmp_hr, tmp_min_rest);
+    printf("Velocidade media real: %.2f km/h\n", vld_md);
+    printf("Custo total - Gasolina: R$ %.2f | Etanol: R$ %.2f\n", cst_gsl, cst_etn);
 
+    // Status de combustível
+    if (qnt_ltr < cns_gsl && qnt_ltr < cns_etn)
+        printf("\nStatus: COMBUSTIVEL INSUFICIENTE para a viagem.\n");
+    else
+        printf("\nStatus: COMBUSTIVEL SUFICIENTE para a viagem.\n");
+
+    // Combustível mais vantajoso
+    if (cst_gsl < cst_etn)
+        printf("Melhor combustivel: GASOLINA\n");
+    else if (cst_etn < cst_gsl)
+        printf("Melhor combustivel: ETANOL\n");
+    else
+        printf("Ambos os combustiveis possuem o mesmo custo final.\n");
     return 0;
 }

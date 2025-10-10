@@ -59,9 +59,9 @@ int main()
         chk = scanf("%f", &qnt_ltr);
         while (getchar() != '\n')
             ;
-        if (chk != 1 || qnt_ltr <= 0 || qnt_ltr > cap_tnk)
+        if (chk != 1 || qnt_ltr <= 1 || qnt_ltr > cap_tnk)
             printf("Entrada invalida! Informe valor positivo e menor que %.2f.\n", cap_tnk);
-    } while (chk != 1 || qnt_ltr <= 0 || qnt_ltr > cap_tnk);
+    } while (chk != 1 || qnt_ltr <= 1 || qnt_ltr > cap_tnk);
 
     // Distância
     do
@@ -70,9 +70,9 @@ int main()
         chk = scanf("%f", &dslc);
         while (getchar() != '\n')
             ;
-        if (chk != 1 || dslc <= 0)
-            printf("Entrada invalida! Informe um numero positivo.\n");
-    } while (chk != 1 || dslc <= 0);
+        if (chk != 1 || dslc <= 1)
+            printf("Entrada invalida! Informe um numero acima de 1.\n");
+    } while (chk != 1 || dslc <= 1);
 
     // Tempo estimado em minutos
     do
@@ -81,9 +81,9 @@ int main()
         chk = scanf("%f", &tmp_usr_min);
         while (getchar() != '\n')
             ;
-        if (chk != 1 || tmp_usr_min <= 0)
-            printf("Entrada invalida! Informe um numero positivo.\n");
-    } while (chk != 1 || tmp_usr_min <= 0);
+        if (chk != 1 || tmp_usr_min <= 1)
+            printf("Entrada invalida! Informe um numero acima de 1.\n");
+    } while (chk != 1 || tmp_usr_min <= 1);
 
     // ====================
     // REGRA DE NEGÓCIO

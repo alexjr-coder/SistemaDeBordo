@@ -91,6 +91,14 @@ int main()
 
     // Conversão de tempo e cálculo da velocidade média
     tmp_usr_hr = tmp_usr_min / 60.0;
+
+    // Conversor de horas para minutos quando hora for igual ou menor que zero
+    if (tmp_usr_hr <= 0)
+    {
+        tmp_usr_min = tmp_usr_hr * 60;  // converte de volta para minutos
+        tmp_usr_hr = tmp_usr_min / 60.0; // reatribui valor correto em horas
+    }
+
     tmp_hr = (int)tmp_usr_hr;
     tmp_min_rest = (int)((tmp_usr_hr - tmp_hr) * 60);
     vld_md = dslc / tmp_usr_hr;
